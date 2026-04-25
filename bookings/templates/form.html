@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="post" class="card p-4 shadow">
+{% csrf_token %}
+{{form.as_p}}
+<button class="btn btn-success">Save</button>
+</form>
+
+{% endblock %}

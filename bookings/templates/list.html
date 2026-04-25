@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<a href="/add" class="btn btn-primary mb-3">Add Booking</a>
+
+<table class="table table-bordered">
+<tr>
+<th>Name</th>
+<th>Bed</th>
+<th>Qty</th>
+<th>Amount</th>
+<th>Action</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+<td>{{b.customer_name}}</td>
+<td>{{b.bed_type}}</td>
+<td>{{b.quantity}}</td>
+<td>{{b.total_amount}}</td>
+<td>
+<a href="/edit/{{b.id}}" class="btn btn-warning btn-sm">Edit</a>
+<a href="/delete/{{b.id}}" class="btn btn-danger btn-sm">Delete</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
